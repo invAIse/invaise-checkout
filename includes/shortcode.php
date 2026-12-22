@@ -86,7 +86,8 @@ add_shortcode('invaise_checkout', function ($atts) {
 // once -- hooked to wp_footer so it always lands after every shortcode instance in the DOM.
 function invaise_checkout_print_popup_once() {
     static $printed = false;
-    if ($printed) return;
+    // 1.5.0 (#837): only on pages with an order button; its script is what opens the notice.
+    if ($printed || !(wp_script_is('invaise-checkout', 'enqueued') || wp_script_is('invaise-checkout', 'done'))) return;
     $printed = true;
     ?>
     <div id="invaise-checkout-notice" class="invaise-checkout-popup-backdrop" hidden>
@@ -156,7 +157,7 @@ function invaise_checkout_ajax_submit() {
 
     $api_key    = get_option('invaise_checkout_api_key', '');
     $api_secret = get_option('invaise_checkout_api_secret', '');
-    $base_url   = rtrim(get_option('invaise_checkout_base_url', INVAISE_CHECKOUT_DEFAULT_BASE_URL), '/');
+    $base_url   = invaise_checkout_base_url();
 
     if (!$api_key || !$api_secret) {
         wp_send_json_error(['error' => 'invAIse Checkout is not configured yet -- add API credentials under Settings → invAIse Checkout.'], 500);

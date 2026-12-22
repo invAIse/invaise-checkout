@@ -4,6 +4,10 @@ Shortcode `[invaise_checkout activity_id="…" label="…"]` renders an order bu
 hosted checkout (step 1 on invAIse: details, VAT, voucher, price; step 2 on Stripe: payment method).
 API key and secret are entered under Settings and stored in WordPress options; none are in this repository.
 
+## Address
+New installs use https://app.invaise.com (since 1.5.0). A site updated from an older version keeps the address it used:
+the saved one, or https://acc.invaise.com when it had a key but no saved address.
+
 ## Updates
 Sites get new versions through WordPress's own "Update available" (Plugin Update Checker, GitHub mode):
 every GitHub Release with the asset `invaise-checkout.zip` (folder `invaise-checkout/` inside) is offered.
